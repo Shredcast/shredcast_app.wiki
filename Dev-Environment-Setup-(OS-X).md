@@ -28,7 +28,9 @@ Now that you've set up your .bash_profile, there's some more Terminal work to be
 
 It's finally time to install Django and friends into our virtualenv. Essentially, after you run `workon [virtualenv name]`, everything you install via pip will only be present when you're "working on" the `shred` virtualenv. You can always tell by the (shred) to the left of your Terminal path. In case you were wondering, you can exit your virtualenv at any time by running `deactivate`.
 
-On install Django (copied from Two Scoops of Django 1.8, the Bible that divines our stack):  
+On installing Django (copied from Two Scoops of Django 1.8, the Bible that divines our stack):  
 > To summarize how this works: a requirements 􏰊le is like a grocery list of Python packages that you want  
 > to install. It contains the name and desired version of each package. You use pip to install packages  
 > from this list into your virtual environment.
+
+Now for the moment of truth. Make sure that you're in your virtualenv (is there a (shred) all the way to the left of your Terminal path?) and inside the shredcast folder. Then run: `sudo pip install Django==1.8.4`. It's that easy (isn't pip rad?). In the future we'll have to make sure we're all on the same version as they come out semi-regularly. I ended up with 1.8.4, which is why I had you specify that in the command above.
