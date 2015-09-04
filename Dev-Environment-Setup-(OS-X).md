@@ -14,10 +14,21 @@ This will include: pip (manager for Python packages/libraries, etc., this is wha
 Now you need to make some changes to your .bash_profile so Terminal plays nice with virtualenvwrapper:
 
 6. In Terminal, run: `vim ~/.bash_profile`. You're now using text editor VIM to edit a file which sets some stuff up for your Terminal when it opens.
-7. Press the 'a' key to enter edit (Insert) mode, then add the following three lines:
+7. Press the 'a' key to enter edit (Insert) mode, then add the following four lines:  
+`export WORKON_HOME=$HOME/.virtualenvs`  
+`export PROJECT_HOME=$HOME/Devel`  
+`export VIRTUALENVWRAPPER_SCRIPT=/usr/local/bin/virtualenvwrapper.sh`  
+`source /usr/local/bin/virtualenvwrapper_lazy.sh`
+8. Press ESC to exit edit mode, and type :x followed by enter to save and quit.
 
-    export WORKON_HOME=$HOME/.virtualenvs
-    export PROJECT_HOME=$HOME/Devel
-    source /usr/local/bin/virtualenvwrapper.sh
+Now that you've set up your .bash_profile, there's some more Terminal work to be done.
 
-Then press ESC to exit edit mode, and type :x to save and quit.
+1. cd into your shredcast folder (where you cloned this repo)
+2. Run: `mkvirtualenv shred`. Terminal should now show (shred) to the left of its usual path type stuff.
+
+It's finally time to install Django and friends into our virtualenv. Essentially, after you run `workon [virtualenv name]`, everything you install via pip will only be present when you're "working on" the `shred` virtualenv. You can always tell by the (shred) to the left of your Terminal path. In case you were wondering, you can exit your virtualenv at any time by running `deactivate`.
+
+On install Django (copied from Two Scoops of Django 1.8, the Bible that divines our stack):  
+> To summarize how this works: a requirements 􏰊le is like a grocery list of Python packages that you want  
+> to install. It contains the name and desired version of each package. You use pip to install packages  
+> from this list into your virtual environment.
