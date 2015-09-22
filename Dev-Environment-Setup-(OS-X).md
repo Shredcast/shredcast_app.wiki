@@ -34,3 +34,9 @@ On installing Django (copied from Two Scoops of Django 1.8, the Bible that divin
 > from this list into your virtual environment.
 
 Now for the moment of truth. Make sure that you're in your virtualenv (is there a (shred) all the way to the left of your Terminal path?) and inside the shredcast folder. Then run: `sudo pip install Django==1.8.4`. It's that easy (isn't pip rad?). In the future we'll have to make sure we're all on the same version as they come out semi-regularly. I ended up with 1.8.4, which is why I had you specify that in the command above.
+
+Now you need a database for Django to actually function as a backend and store data. We're gonna go with PostgreSQL since that's what all the smart people say to use. Install Homebrew (Google it if you don't already have it -- check with `which brew` in Terminal). Then run `brew install postgresql`.
+
+Time to make sure you've got everything else required by our codebase. Run `pip install -r requirements/local.txt`. This essentially tells pip to look in the file located at requirements/local.txt and install everything listed there. Requirements files are crucial to keeping multiple dev environments in sync as they not only include names of dependencies we need, but version numbers as well.
+
+The rest of the steps can be found [here](http://cookiecutter-django.readthedocs.org/en/latest/developing-locally.html) (I already told you to do the first one so I could explain requirements files).
