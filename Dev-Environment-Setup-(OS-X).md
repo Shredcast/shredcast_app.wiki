@@ -1,39 +1,19 @@
 # Dev Setup (OSX)
-Follow this and you'll have our stack set up on your machine! Woohoo! Before you start, make sure you've cloned this repository to your local machine. Github has a bunch of guides on how to do that and I don't feel like re-typing them. If you have trouble, ask me (Max).
+Follow this and you'll have our stack set up on your machine! Woohoo! Before you start, make sure you've cloned this repository to your local machine. Github has a bunch of guides on how to do that and I don't feel like re-typing them. If you have trouble, ask me (Max). Make a folder in your "projects" directory or wherever you keep your code projects) called shredcast, and clone the repository into there.
 
 ## Django and company
 Before we install Django, we need to set up a nice little Python dev environment.  
-This will include: pip (manager for Python packages/libraries, etc., this is what we'll use to install Django and it's dependencies) and virtualenv (with virtualenvwrapper) which helps isolate Django and its dependencies (i.e. allowing you to run multiple versions of Django if need be).
+Luckily, python3.4 comes bundled with pretty much all the goodies we need, right out of the box. Start with that.
 
-1. Install Python 3.4.3 from here: https://www.python.org/downloads/  
-2. Install pip: open Terminal and run `sudo easy_install pip`
-3. In Terminal, cd into your projects folder (where you have Shredcast cloned).
-4. Install virtualenv from your projects folder: `pip install virtualenv`
-5. Install virtualenvwrapper from your projects folder: `pip install virtualenvwrapper`
+1. Install Python 3.4.3 from here: https://www.python.org/downloads/
 
-Now you need to make some changes to your .bash_profile so Terminal plays nice with virtualenvwrapper:
+As mentioned, python3.4 comes with some awesome goodies, namely pip and pyvenv which are the bread and butter of our python environment. Pip is what we will use to install all our project's dependencies (like Django!). Most python developers have many python projects going on at once, and pip doesn't provide any support for keeping different versions of dependencies separate. Luckily, pyvenv does. Essentially, it allows us to isolate all our python package installations and only use them when we want to. So:
 
-6. In Terminal, run: `vim ~/.bash_profile`. You're now using text editor VIM to edit a file which sets some stuff up for your Terminal when it opens.
-7. Press the 'a' key to enter edit (Insert) mode, then add the following four lines:  
-`export WORKON_HOME=$HOME/.virtualenvs`  
-`export PROJECT_HOME=$HOME/Devel`  
-`export VIRTUALENVWRAPPER_SCRIPT=/usr/local/bin/virtualenvwrapper.sh`  
-`source /usr/local/bin/virtualenvwrapper_lazy.sh`
-8. Press ESC to exit edit mode, and type :x followed by enter to save and quit.
-
-Now that you've set up your .bash_profile, there's some more Terminal work to be done.
-
-1. cd into your shredcast folder (where you cloned this repo)
-2. Run: `mkvirtualenv shred`. Terminal should now show (shred) to the left of its usual path type stuff.
-
-It's finally time to install Django and friends into our virtualenv. Essentially, after you run `workon [virtualenv name]`, everything you install via pip will only be present when you're "working on" the `shred` virtualenv. You can always tell by the (shred) to the left of your Terminal path. In case you were wondering, you can exit your virtualenv at any time by running `deactivate`.
-
-On installing Django (copied from Two Scoops of Django 1.8, the Bible that divines our stack):  
-> To summarize how this works: a requirements 􏰊le is like a grocery list of Python packages that you want  
-> to install. It contains the name and desired version of each package. You use pip to install packages  
-> from this list into your virtual environment.
-
-Now for the moment of truth. Make sure that you're in your virtualenv (is there a (shred) all the way to the left of your Terminal path?) and inside the shredcast folder. Then run: `sudo pip install Django==1.8.4`. It's that easy (isn't pip rad?). In the future we'll have to make sure we're all on the same version as they come out semi-regularly. I ended up with 1.8.4, which is why I had you specify that in the command above.
+2. cd into your shredcast folder.
+3. run `pyvenv-3.4 shred`. This created a pyvenv (which I think is short for "python virtual environment"; an environment that will contain our dependencies and allow us to only use them when we want to).
+4. run `source/shred/bin/activate`. This turns on our pyvenv by running the activate command located deep in the new directory that `pyvenv-3.4 shred` created. Now we can start installing stuff without potentially interfering with whatever other python projects we have (or might have later on).
+5. There should now be a (shred) preceding your Terminal lines. That means you're in your pyvenv (to get out of it, just run `deactivate`...but not now, we've got installations to do).
+6. Now for the money shot. Run `pip install -r requirements/local.txt`.
 
 Now you need a database for Django to actually function as a backend and store data. We're gonna go with PostgreSQL since that's what all the smart people say to use. Go to the Postgres.app [site](http://postgresapp.com/) and follow their instructions. Next, install [Postico](https://eggerapps.at/postico/), this will be our GUI for the database we use.
 
