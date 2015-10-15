@@ -17,8 +17,14 @@ Back to Python fun now.
 
 2. cd into your shredcast folder.
 3. run `pyvenv-3.4 shred`. This created a pyvenv (which I think is short for "python virtual environment"; an environment that will contain our dependencies and allow us to only use them when we want to).
-4. run `source/shred/bin/activate`. This turns on our pyvenv by running the activate command located deep in the new directory that `pyvenv-3.4 shred` created. Now we can start installing stuff without potentially interfering with whatever other python projects we have (or might have later on).
+4. run `source shred/bin/activate`. This turns on our pyvenv by running the activate command located deep in the new directory that `pyvenv-3.4 shred` created. Now we can start installing stuff without potentially interfering with whatever other python projects we have (or might have later on).
 5. There should now be a (shred) preceding your Terminal lines. That means you're in your pyvenv (to get out of it, just run `deactivate`...but not now, we've got installations to do).
 6. Now for the money shot. Run `pip install -r requirements/local.txt`.
 
-The rest of the steps can be found [here](http://cookiecutter-django.readthedocs.org/en/latest/developing-locally.html) (I already told you to do the first one so I could explain requirements files).
+You should have all our dependencies and such now. Time to set up your local DB!
+
+7. Run `psql postgres`. This activates the PostgreSQL command line tool and signs you in as the postgres user (some kind of superuser/admin, I don't know). Now we've got to create your DB and superuser.
+8. Run `CREATE DATABASE shred;`. Don't forget the trailing semicolon on any of these, it will ruin your day.
+9. Run `CREATE ROLE shredmin WITH LOGIN ENCRYPTED PASSWORD 'shreeeeed' CREATEDB;`.
+10. Run `GRANT ALL PRIVILEGES ON DATABASE shred TO shredmin;`
+11. Now cd into the shredcast_app folder (should be one level below your shredcast project folder). Run `python manage.py migrate` and then `python manage.py runserver`. Whoa whoa wee whoa, you've got a dev environment!
